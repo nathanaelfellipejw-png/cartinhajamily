@@ -1,0 +1,116 @@
+/* ------------------ Reset ------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.theme {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1b003d, #4b1a7f);
+  font-family: "Poppins", sans-serif;
+  color: #f6ecff;
+  overflow: hidden;
+}
+
+/* Container central: botão + mini cartinha */
+.container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap; /* responsivo: empilha em telas pequenas */
+  justify-content: center;
+}
+
+/* Botão personalizado */
+.btn-open {
+  display: inline-block;
+  background: linear-gradient(90deg, #9b4fd6, #5a1e9e);
+  color: #fff;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-open:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+}
+
+/* Mini cartinha flutuante */
+.card.mini-card {
+  width: 120px;
+  max-width: 30vw;
+  background: linear-gradient(180deg, rgba(155,79,214,0.15), rgba(90,30,158,0.05));
+  border-radius: 18px;
+  padding: 1rem;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px) saturate(120%);
+  animation: floatCard 3s ease-in-out infinite;
+}
+
+/* Título e mensagem mini */
+.card.mini-card .title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(155,79,214,0.4);
+}
+
+.card.mini-card .message {
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Animação da cartinha flutuando */
+@keyframes floatCard {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Coração decorativo */
+.heart-decoration {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/cover;
+  animation: floatHeart 3s infinite ease-in-out;
+  opacity: 0.8;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* ------------------ Responsividade celular ------------------ */
+@media (max-width: 640px) {
+  .container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .btn-open {
+    width: 70%;
+    text-align: center;
+  }
+
+  .card.mini-card {
+    width: 150px;
+    max-width: 80%;
+  }
+}
